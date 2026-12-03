@@ -2,4 +2,4 @@
 
 | Chặng | Dùng AI để làm gì (công cụ, model) | AI sai, hời hợt hoặc bỏ sót ở đâu | Chúng tôi tự sửa hay tự quyết lại điều gì |
 |---|---|---|---|
-| | | | |
+| Chặng 1 · Hiểu sản phẩm | Dùng AI viết script Python đọc `02_app_sessions.csv`, `04_video_events.csv`, `05_tutor_chat.csv` thống kê phân bố sự kiện, phát hiện dấu vết dễ nói sai (`video_ended` độ phủ <50%, tỷ lệ tin bấm nút, `hidden` flushes) và kiểm chứng nhịp dùng theo ngày, giờ, tuần, `ngay_hoc`; đồng thời dùng browser agent trực tiếp mở Preclass trên phiên đã đăng nhập để thử hỏi `@Snoop` và chụp `work/img/snoop-1.png`. | AI không tự có dữ liệu trải nghiệm sản phẩm nếu chưa đăng nhập thực tế và có thể bỏ sót khác biệt giữa app hiện tại với bản log xuất ngày 30/11/2026 nếu chỉ đọc CSV. | Kiểm chứng trực tiếp trên UI của bài *Ngày 1 · AI & LLM Foundation*, đối chiếu tính năng thực tế (Chuỗi ngày học, Ghi chú tự do trong Sổ hiểu bài, Ghi chú của Dino, các chip timestamp grounded trong câu trả lời của Snoop), đọc ảnh chụp thật để tự viết đánh giá câu trả lời của Snoop và tự chốt tiêu chí "xong" cho từng Core Action Card. |
