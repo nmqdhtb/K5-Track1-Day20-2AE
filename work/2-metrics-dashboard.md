@@ -129,8 +129,11 @@ Nhóm đưa hai câu hỏi nguyên văn cho một mô hình AI độc lập (kh�
 - **Trợ giảng AI (Hỏi lúc nào, ở đoạn nào của bài?):** Biểu đồ bong bóng (scatter) phân bố `1.321` tin có mốc giây theo `ngay_hoc` (`D1–D26`) × phút trong video (`0–7p`), tách rõ 2 màu **Tự viết (`1.111` tin, 67,9%)** và **Bấm nút (`525` tin, 32,1%)**. Hầu hết câu hỏi tập trung ở **D1–D4** quanh **phút 2–4** (điểm khái niệm cốt lõi và câu hỏi kiểm tra giữa video) và **phút 0–1** (câu tự viết hỏi định hướng đầu bài). Ngoài ra, trong `396` học viên thấy lời bạn học AI tự lên tiếng (`06`), chỉ `40` người (`10,1%`) trả lời lại (`kieu = reply`).
 - **Sổ hiểu bài (Từ ngày ra mắt 17/11: ai mở, ai viết, ai sửa lại?):** Biểu đồ theo ngày `17/11–30/11` cho thấy tỷ lệ mở tab khá ổn định (`113` người unique, đạt đỉnh `45` người ngày `27/11`), nhưng tỷ lệ viết ý mới còn thấp (`25` người unique = `22,1%` người mở). Tuy nhiên, khi đã viết thì mức độ đào sâu rất cao: `24/25` người (`96%`) gửi Snoop nhận xét và `16/25` người (`64%`) viết lại để nhờ nhận xét từ 2 lần trở lên.
 
-### C. Phân nhóm người dùng (điền ở Chặng 4)
-*(Sẽ bổ sung phần phân nhóm theo hành vi — Ghé qua, Học đều, Học chủ động/Pro user — so sánh 3 tính năng và cập nhật lại `dashboard.html` + `dashboard.png` ở Chặng 4.)*
+### C. Phân nhóm người dùng (đã hoàn thiện ở Chặng 4)
+Trên **n = 589** học viên hoạt động khung `06/10–30/11/2026`, chia làm 3 nhóm hành vi rõ rệt (đã đối chiếu sạch 0 TK `dev`, 0 ca chỉ bấm nút):
+- **Ghé qua (`283` HV · `48,0%`):** `5,7%` xem hết ≥ 1 video, W1 Retention chỉ **5,9%** (`14/236`).
+- **Học đều (`256` HV · `43,5%`):** `57,8%` xem hết ≥ 1 video (TB `5,42` video), W1 Retention **69,9%** (`172/246`), nhưng `68,4%` chưa từng tự viết hỏi AI và mới `6,7%` viết Sổ hiểu bài.
+- **Học chủ động / Pro user (`50` HV · `8,5%`):** **88,0%** xem hết ≥ 1 video (TB `13,82` video), viết Sổ hiểu bài **17,8%** (`8/45`), W1 Retention **83,7%** (`41/49`) — chi tiết chân dung 4 pro user và đề xuất ở [`4-segments.md`](./4-segments.md).
 
 ### Ba insight
 

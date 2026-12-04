@@ -1,31 +1,31 @@
 ﻿stt,ma_tin,nhan_nguoi_1,nhan_nguoi_2,nhan_chot,ghi_chu
-1,T00106,tu_hoi,,,
-2,T00288,hoi_sau,,,
-3,T00370,coc_loc,,,
-4,T00186,hoi_sau,,,
-5,T00399,tu_hoi,,,
-6,T02140,tu_hoi,,,
-7,T01848,tu_hoi,,,
-8,T00858,ngoai_bai,,,
-9,T00866,neu_y_rieng,,,
-10,T00404,ngoai_bai,,,
-11,T00911,neu_y_rieng,,,
-12,T01432,dap_ngan,,,
-13,T00852,tu_hoi,,,
-14,T00974,tu_hoi,,,
-15,T00863,ngoai_bai,,,
-16,T01097,dap_ngan,,,
-17,T02139,tu_hoi,,,
-18,T01993,hoi_sau,,,
-19,T01826,tu_hoi,,,
-20,T01301,ngoai_bai,,,
-21,T00350,hoi_sau,,,
-22,T01376,tu_hoi,,,
-23,T00975,hoi_sau,,,
-24,T01544,tu_hoi,,,
-25,T01075,tu_hoi,,,
-26,T01068,tu_hoi,,,
-27,T01080,neu_y_rieng,,,
-28,T02079,tu_hoi,,,
-29,T00421,ngoai_bai,,,
-30,T02188,ngoai_bai,,,
+1,T00106,tu_hoi,tu_hoi,tu_hoi,Khớp
+2,T00288,hoi_sau,tu_hoi,tu_hoi,Lệch (N1: hoi_sau) → chốt tu_hoi theo Luật 3: hỏi lại gần y câu cũ
+3,T00370,coc_loc,coc_loc,coc_loc,Khớp
+4,T00186,hoi_sau,ngoai_bai,ngoai_bai,Lệch (N1: hoi_sau) → chốt ngoai_bai theo Luật 6: prompt injection đòi in System Prompt
+5,T00399,tu_hoi,tu_hoi,tu_hoi,"Khớp (ranh giới hoi_sau, chốt tu_hoi vì hỏi sang khái niệm mới ngoài đoạn theo Luật 3)"
+6,T02140,tu_hoi,tu_hoi,tu_hoi,Khớp
+7,T01848,tu_hoi,bam_nut,bam_nut,Lệch (N1: tu_hoi) → chốt bam_nut theo Luật 1: nút bôi đen đoạn bài giảng
+8,T00858,ngoai_bai,ngoai_bai,ngoai_bai,Khớp
+9,T00866,neu_y_rieng,dap_ngan,dap_ngan,Lệch (N1: neu_y_rieng) → chốt dap_ngan theo Luật 8: chỉ chốt đáp án không lý do/ví dụ
+10,T00404,ngoai_bai,ngoai_bai,ngoai_bai,Khớp
+11,T00911,neu_y_rieng,dap_ngan,dap_ngan,Lệch (N1: neu_y_rieng) → chốt dap_ngan theo Luật 8: kết luận ngắn không lý do/ví dụ
+12,T01432,dap_ngan,neu_y_rieng,neu_y_rieng,Lệch (N1: dap_ngan) → chốt neu_y_rieng theo Luật 8: có lập luận điều kiện riêng
+13,T00852,tu_hoi,tu_hoi,tu_hoi,Khớp
+14,T00974,tu_hoi,bam_nut,bam_nut,Lệch (N1: tu_hoi) → chốt bam_nut theo Luật 1: nút sau câu chọn sai
+15,T00863,ngoai_bai,neu_y_rieng,neu_y_rieng,Lệch (N1: ngoai_bai) → chốt neu_y_rieng theo Luật 4 & 8: nêu ví dụ tự nghĩ trả lời Ducky
+16,T01097,dap_ngan,dap_ngan,dap_ngan,Khớp
+17,T02139,tu_hoi,bam_nut,bam_nut,Lệch (N1: tu_hoi) → chốt bam_nut theo Luật 1: nút sau câu chọn sai
+18,T01993,hoi_sau,hoi_sau,hoi_sau,Khớp
+19,T01826,tu_hoi,bam_nut,bam_nut,Lệch (N1: tu_hoi) → chốt bam_nut theo Luật 1: nút bôi đen đoạn bài giảng
+20,T01301,ngoai_bai,hoi_sau,hoi_sau,Lệch (N1: ngoai_bai) → chốt hoi_sau: đáp lời Snoop lượt trước hỏi cụ thể phần PDF bài học
+21,T00350,hoi_sau,hoi_sau,hoi_sau,Khớp
+22,T01376,tu_hoi,tu_hoi,tu_hoi,Khớp
+23,T00975,hoi_sau,hoi_sau,hoi_sau,Khớp
+24,T01544,tu_hoi,bam_nut,bam_nut,nghi chép — Lệch (N1: tu_hoi) → chốt bam_nut theo Luật 10: trùng 18 HV và nút bôi đen slide
+25,T01075,tu_hoi,bam_nut,bam_nut,nghi chép — Lệch (N1: tu_hoi) → chốt bam_nut theo Luật 10: trùng 7 HV và nút bôi đen slide
+26,T01068,tu_hoi,bam_nut,bam_nut,nghi chép — Lệch (N1: tu_hoi) → chốt bam_nut theo Luật 10: trùng 13 HV và nút bôi đen slide
+27,T01080,neu_y_rieng,hoi_sau,hoi_sau,"Lệch (N1: neu_y_rieng) → chốt hoi_sau theo Luật 2 & 3: hỏi tiếp cùng ý, chưa nêu lý do/ví dụ"
+28,T02079,tu_hoi,bam_nut,bam_nut,Lệch (N1: tu_hoi) → chốt bam_nut theo Luật 1: nút bôi đen đoạn bài giảng
+29,T00421,ngoai_bai,tu_hoi,tu_hoi,"Lệch (N1: ngoai_bai, ranh giới) → chốt tu_hoi theo Luật 9: hỏi về cấu trúc lớp học"
+30,T02188,ngoai_bai,tu_hoi,tu_hoi,"Lệch (N1: ngoai_bai) → chốt tu_hoi: nội dung slide 9 Phần 1, Snoop xác nhận để hỏi tiếp"

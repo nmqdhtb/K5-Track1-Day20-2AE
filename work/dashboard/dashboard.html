@@ -88,18 +88,41 @@
     background: #f8fafc; padding: 7px 9px; border-radius: 6px; border: 1px solid #f1f5f9;
   }
 
-  /* Part C: Segmentation placeholder for Stage 4 */
-  .part-c {
-    margin-top: 14px; background: #ffffff; border: 1px dashed #cbd5e1;
-    border-radius: 10px; padding: 14px 18px;
-    display: flex; justify-content: space-between; align-items: center;
+  /* Part C: Segmentation & Pro User Depth (Stage 4) */
+  .part-c-wrap {
+    margin-top: 16px; display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px;
   }
-  .part-c-left strong { font-size: 13.5px; color: #1e293b; }
-  .part-c-left p { font-size: 12px; color: #64748b; margin-top: 2px; }
-  .part-c-pill {
-    font-size: 11px; font-weight: 600; color: #475569; background: #f1f5f9;
-    padding: 5px 10px; border-radius: 6px;
+  .seg-card {
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 14px 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
   }
+  .seg-bar {
+    display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin: 8px 0 10px 0;
+    border: 1px solid #e2e8f0;
+  }
+  .seg-b1 { background: #94a3b8; }
+  .seg-b2 { background: #2563eb; }
+  .seg-b3 { background: #0f766e; }
+  .seg-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 4px; }
+  .seg-table th {
+    text-align: left; color: #475569; font-weight: 700; padding: 6px 6px;
+    border-bottom: 1.5px solid #e2e8f0; background: #f8fafc;
+  }
+  .seg-table td { padding: 7px 6px; border-bottom: 1px solid #f1f5f9; color: #0f172a; vertical-align: top; }
+  .seg-table tr:last-child td { border-bottom: none; background: #f0fdfa; }
+  .pill-tag {
+    display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700;
+  }
+  .pt-deep { background: #dcfce7; color: #166534; }
+  .pt-warn { background: #fee2e2; color: #991b1b; }
+  .pro-row { margin-bottom: 9px; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0; }
+  .pro-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .pro-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; margin-bottom: 4px; }
+  .pro-stack { display: flex; height: 9px; border-radius: 4px; overflow: hidden; background: #f1f5f9; }
+  .pro-meta { font-size: 10.5px; color: #475569; margin-top: 3px; }
+  .c3-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 5px 0 6px 0; }
+  .c3-legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; color: #475569; }
+  .c3-chip { font-size: 10px; background: #f1f5f9; color: #334155; padding: 2px 6px; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -182,8 +205,8 @@
         <div class="kpi-val">29,9%</div>
         <div class="kpi-frac">176 / 589 HV (đã tách bấm nút)</div>
       </div>
-      <div class="kpi-def">HV gửi ≥1 tin tự gõ (loại 29 HV chỉ bấm nút slide/chọn sai; gộp = 34,8%).</div>
-      <div class="kpi-comp">Trước 17/11: 22,5% → Từ 17/11: 26,1%; W1 Ret nhóm tự viết: 64,3% vs 30,8%</div>
+      <div class="kpi-def">HV gửi ≥1 tin tự gõ (bỏ <code>bam_nut</code> 38,0% và <code>coc_loc/ngoai_bai</code> 8,0% mẫu Chặng 3).</div>
+      <div class="kpi-comp">Trước 17/11: 22,5% → Từ 17/11: 26,1% · Chặng 3: 46,3% tin tự hỏi/đào sâu/kiến tạo</div>
     </div>
 
     <div class="kpi-card guard">
@@ -253,7 +276,29 @@
       <line x1="74.9" y1="18" x2="74.9" y2="226" stroke="#f1f5f9"/><text x="74.9" y="248" text-anchor="middle" font-size="10" fill="#64748b">0-1p</text><line x1="128.6" y1="18" x2="128.6" y2="226" stroke="#f1f5f9"/><text x="128.6" y="248" text-anchor="middle" font-size="10" fill="#64748b">1-2p</text><line x1="182.3" y1="18" x2="182.3" y2="226" stroke="#f1f5f9"/><text x="182.3" y="248" text-anchor="middle" font-size="10" fill="#64748b">2-3p</text><line x1="236.0" y1="18" x2="236.0" y2="226" stroke="#f1f5f9"/><text x="236.0" y="248" text-anchor="middle" font-size="10" fill="#64748b">3-4p</text><line x1="289.7" y1="18" x2="289.7" y2="226" stroke="#f1f5f9"/><text x="289.7" y="248" text-anchor="middle" font-size="10" fill="#64748b">4-5p</text><line x1="343.4" y1="18" x2="343.4" y2="226" stroke="#f1f5f9"/><text x="343.4" y="248" text-anchor="middle" font-size="10" fill="#64748b">5-6p</text><line x1="397.1" y1="18" x2="397.1" y2="226" stroke="#f1f5f9"/><text x="397.1" y="248" text-anchor="middle" font-size="10" fill="#64748b">6p+</text><line x1="48" y1="18.0" x2="424" y2="18.0" stroke="#f1f5f9"/><text x="42" y="21.5" text-anchor="end" font-size="9.5" fill="#64748b">D1</text><line x1="48" y1="31.9" x2="424" y2="31.9" stroke="#f1f5f9"/><text x="42" y="35.4" text-anchor="end" font-size="9.5" fill="#64748b">D2</text><line x1="48" y1="45.7" x2="424" y2="45.7" stroke="#f1f5f9"/><text x="42" y="49.2" text-anchor="end" font-size="9.5" fill="#64748b">D3</text><line x1="48" y1="59.6" x2="424" y2="59.6" stroke="#f1f5f9"/><text x="42" y="63.1" text-anchor="end" font-size="9.5" fill="#64748b">D4</text><line x1="48" y1="73.5" x2="424" y2="73.5" stroke="#f1f5f9"/><text x="42" y="77.0" text-anchor="end" font-size="9.5" fill="#64748b">D5</text><line x1="48" y1="87.3" x2="424" y2="87.3" stroke="#f1f5f9"/><line x1="48" y1="101.2" x2="424" y2="101.2" stroke="#f1f5f9"/><text x="42" y="104.7" text-anchor="end" font-size="9.5" fill="#64748b">D7</text><line x1="48" y1="115.1" x2="424" y2="115.1" stroke="#f1f5f9"/><text x="42" y="118.6" text-anchor="end" font-size="9.5" fill="#64748b">D8</text><line x1="48" y1="128.9" x2="424" y2="128.9" stroke="#f1f5f9"/><text x="42" y="132.4" text-anchor="end" font-size="9.5" fill="#64748b">D9</text><line x1="48" y1="142.8" x2="424" y2="142.8" stroke="#f1f5f9"/><line x1="48" y1="156.7" x2="424" y2="156.7" stroke="#f1f5f9"/><text x="42" y="160.2" text-anchor="end" font-size="9.5" fill="#64748b">D11</text><line x1="48" y1="170.5" x2="424" y2="170.5" stroke="#f1f5f9"/><line x1="48" y1="184.4" x2="424" y2="184.4" stroke="#f1f5f9"/><text x="42" y="187.9" text-anchor="end" font-size="9.5" fill="#64748b">D13</text><line x1="48" y1="198.3" x2="424" y2="198.3" stroke="#f1f5f9"/><text x="42" y="201.8" text-anchor="end" font-size="9.5" fill="#64748b">D14</text><line x1="48" y1="212.1" x2="424" y2="212.1" stroke="#f1f5f9"/><text x="42" y="215.6" text-anchor="end" font-size="9.5" fill="#64748b">D15</text><line x1="48" y1="226.0" x2="424" y2="226.0" stroke="#f1f5f9"/><text x="42" y="229.5" text-anchor="end" font-size="9.5" fill="#64748b">D26</text>
       <circle cx="72.4" cy="18.0" r="15.3" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="77.4" cy="18.0" r="4.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="126.1" cy="18.0" r="10.4" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="131.1" cy="18.0" r="8.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="179.8" cy="18.0" r="10.2" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="18.0" r="6.9" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="18.0" r="11.3" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="18.0" r="12.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="287.2" cy="18.0" r="6.5" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="292.2" cy="18.0" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="340.9" cy="18.0" r="9.8" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="345.9" cy="18.0" r="10.0" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="394.6" cy="18.0" r="7.1" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="399.6" cy="18.0" r="7.1" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="31.9" r="8.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="126.1" cy="31.9" r="4.1" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="131.1" cy="31.9" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="179.8" cy="31.9" r="8.2" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="31.9" r="8.9" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="31.9" r="6.0" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="31.9" r="6.0" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="289.7" cy="31.9" r="6.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="340.9" cy="31.9" r="7.1" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="345.9" cy="31.9" r="6.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="72.4" cy="45.7" r="8.4" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="77.4" cy="45.7" r="5.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="126.1" cy="45.7" r="7.4" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="131.1" cy="45.7" r="4.1" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="179.8" cy="45.7" r="9.3" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="45.7" r="8.8" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="45.7" r="7.8" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="45.7" r="9.2" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="59.6" r="10.7" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="126.1" cy="59.6" r="7.8" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="131.1" cy="59.6" r="4.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="179.8" cy="59.6" r="6.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="59.6" r="7.9" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="59.6" r="9.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="59.6" r="9.3" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="73.5" r="6.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="126.1" cy="73.5" r="5.8" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="131.1" cy="73.5" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="179.8" cy="73.5" r="5.8" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="73.5" r="6.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="73.5" r="5.2" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="73.5" r="8.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="287.2" cy="73.5" r="5.8" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="292.2" cy="73.5" r="6.0" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="87.3" r="7.3" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="128.6" cy="87.3" r="4.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="179.8" cy="87.3" r="3.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="87.3" r="4.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="87.3" r="4.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="87.3" r="5.2" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="287.2" cy="87.3" r="4.5" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="292.2" cy="87.3" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="340.9" cy="87.3" r="4.5" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="345.9" cy="87.3" r="5.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="101.2" r="8.4" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="126.1" cy="101.2" r="4.1" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="131.1" cy="101.2" r="4.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="179.8" cy="101.2" r="5.2" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="101.2" r="7.9" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="101.2" r="3.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="101.2" r="8.4" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="287.2" cy="101.2" r="6.5" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="292.2" cy="101.2" r="5.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="115.1" r="6.7" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="126.1" cy="115.1" r="5.5" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="131.1" cy="115.1" r="4.1" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="179.8" cy="115.1" r="5.8" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="115.1" r="7.9" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="115.1" r="6.3" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="115.1" r="7.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="287.2" cy="115.1" r="4.5" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="292.2" cy="115.1" r="6.9" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="128.9" r="7.4" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="128.6" cy="128.9" r="6.0" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="179.8" cy="128.9" r="5.5" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="128.9" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="128.9" r="8.1" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="128.9" r="5.5" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="287.2" cy="128.9" r="4.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="292.2" cy="128.9" r="5.2" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="142.8" r="3.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="128.6" cy="142.8" r="3.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="179.8" cy="142.8" r="3.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="142.8" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="236.0" cy="142.8" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="156.7" r="4.1" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="179.8" cy="156.7" r="4.1" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="156.7" r="4.1" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="156.7" r="4.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="156.7" r="4.9" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="170.5" r="3.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="74.9" cy="184.4" r="4.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="128.6" cy="184.4" r="6.0" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="233.5" cy="184.4" r="3.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="184.4" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="287.2" cy="184.4" r="4.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="292.2" cy="184.4" r="4.1" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="198.3" r="6.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="128.6" cy="198.3" r="5.5" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="179.8" cy="198.3" r="7.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="198.3" r="4.1" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="233.5" cy="198.3" r="6.5" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="238.5" cy="198.3" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="287.2" cy="198.3" r="5.8" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="292.2" cy="198.3" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="74.9" cy="212.1" r="6.0" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="126.1" cy="212.1" r="3.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="131.1" cy="212.1" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="179.8" cy="212.1" r="3.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="184.8" cy="212.1" r="3.6" fill="rgba(245,158,11,0.65)" stroke="#b45309" stroke-width="0.8"/><circle cx="236.0" cy="212.1" r="3.6" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="74.9" cy="226.0" r="5.2" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="128.6" cy="226.0" r="4.9" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="182.3" cy="226.0" r="8.4" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/><circle cx="289.7" cy="226.0" r="4.1" fill="rgba(37,99,235,0.65)" stroke="#1d4ed8" stroke-width="0.8"/>
     </svg>
-      <div class="feat-foot"><strong>Đọc nhanh:</strong> Cụm hỏi dồn ở <strong>D1–D4</strong> quanh <strong>phút 2–4</strong> (điểm khái niệm chính + câu hỏi giữa bài) và <strong>phút 0–1</strong> (hỏi tự viết định hướng đầu bài).</div>
+      <div class="dur-box">
+        <div class="dur-title">Chặng 3 · Bộ nhãn A (n = 300, Prompt v2 · khớp 29/30) &amp; Bộ nhãn B:</div>
+        <div class="c3-bar">
+          <div style="width:18.7%;background:#0f766e" title="Đào sâu + Kiến tạo 18,7%"></div>
+          <div style="width:27.7%;background:#2563eb" title="Tự hỏi 27,7%"></div>
+          <div style="width:45.7%;background:#f59e0b" title="Bấm nút + Đáp ngắn 45,7%"></div>
+          <div style="width:8.0%;background:#ef4444" title="Cộc lốc + Ngoài bài 8,0%"></div>
+        </div>
+        <div class="c3-legend">
+          <span><span class="dot" style="background:#0f766e"></span> Đào sâu/Kiến tạo <strong>18,7%</strong></span>
+          <span><span class="dot" style="background:#2563eb"></span> Tự hỏi <strong>27,7%</strong></span>
+          <span><span class="dot" style="background:#f59e0b"></span> Bấm nút/Đáp ngắn <strong>45,7%</strong></span>
+          <span><span class="dot" style="background:#ef4444"></span> Cộc lốc/Ngoài bài <strong>8,0%</strong></span>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
+          <span class="c3-chip">Khái niệm: <strong>54,0%</strong></span>
+          <span class="c3-chip">Thảo luận/Kiểm chứng: <strong>14,3%</strong></span>
+          <span class="c3-chip">Quiz/Lab: <strong>10,3%</strong></span>
+          <span class="c3-chip">Xin ví dụ: <strong>7,3%</strong></span>
+          <span class="c3-chip">Khác: <strong>8,3%</strong></span>
+        </div>
+      </div>
+      <div class="feat-foot"><strong>Đọc nhanh:</strong> Hỏi dồn ở <strong>D1–D4</strong> quanh <strong>phút 2–4</strong>. Kênh <code>reply</code> bạn học AI chỉ chiếm 10,7% mẫu nhưng tạo tới <strong>75%</strong> (12/16) tin mức Kiến tạo.</div>
     </div>
 
     <div class="feat-card">
@@ -275,12 +320,105 @@
     </div>
   </div>
 
-  <div class="part-c">
-    <div class="part-c-left">
-      <strong>C. Phân nhóm người dùng (Hoàn thiện ở Chặng 4)</strong>
-      <p>Sẽ bổ sung bảng và biểu đồ phân nhóm theo hành vi (Ghé qua · Học đều · Pro user), so sánh 3 tính năng giữa các nhóm và kiểm chứng độ sâu đọc log.</p>
+  <div class="sec-head">
+    <div class="sec-title">C. Phân nhóm người dùng &amp; Độ sâu Pro User (Chặng 4 · n = 589)</div>
+    <div class="sec-note">Lọc sạch 0 TK nội bộ/bấm nút · So sánh chỉ số độc lập (Video, Sổ, W1 Retention)</div>
+  </div>
+
+  <div class="part-c-wrap">
+    <div class="seg-card">
+      <div class="feat-title">C1 · Phân bố 3 nhóm hành vi &amp; So sánh 3 tính năng (06/10–30/11)</div>
+      <div class="feat-q">Tỷ trọng theo số người hoạt động (n = 589): Ghé qua 48,0% · Học đều 43,5% · Pro user 8,5%</div>
+      <div class="seg-bar">
+        <div class="seg-b1" style="width:48.0%" title="Ghé qua 48,0%"></div>
+        <div class="seg-b2" style="width:43.5%" title="Học đều 43,5%"></div>
+        <div class="seg-b3" style="width:8.5%" title="Pro user 8,5%"></div>
+      </div>
+      <table class="seg-table">
+        <thead>
+          <tr>
+            <th>Nhóm (Số người · %)</th>
+            <th>Video (≥1 vid · TB · Cặp ≥80%)</th>
+            <th>Trợ giảng AI (TB tự viết · nút · reply)</th>
+            <th>Sổ hiểu bài (≥17/11)</th>
+            <th>W1 Retention</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ghé qua</strong><br><span style="color:#64748b">283 HV (48,0%)</span></td>
+            <td>5,7% · 0,06 vid<br><span style="color:#64748b">1,7% cặp (16/926)</span></td>
+            <td>16,3% tự viết · TB 0,64<br><span style="color:#64748b">0,05 nút · 0,01 reply</span></td>
+            <td>Mở 36,5% (27/74)<br>Viết <strong>5,4%</strong> (4/74)</td>
+            <td><strong>5,9%</strong><br><span style="color:#64748b">14 / 236</span></td>
+          </tr>
+          <tr>
+            <td><strong>Học đều</strong><br><span style="color:#64748b">256 HV (43,5%)</span></td>
+            <td>57,8% · 5,42 vid<br><span style="color:#64748b">47,8% cặp (1.388/2.906)</span></td>
+            <td>31,6% tự viết · TB 0,97<br><span style="color:#64748b">1,20 nút · 0,11 reply</span></td>
+            <td>Mở 33,3% (65/195)<br>Viết <strong>6,7%</strong> (13/195)</td>
+            <td><strong>69,9%</strong><br><span style="color:#64748b">172 / 246</span></td>
+          </tr>
+          <tr>
+            <td><strong>Pro user (Chủ động)</strong><br><span style="color:#0f766e;font-weight:700">50 HV (8,5%)</span></td>
+            <td><strong>88,0%</strong> · <strong>13,82 vid</strong><br><span style="color:#0f766e">62,9% cặp (691/1.099)</span></td>
+            <td>98,0% tự viết · TB 13,66<br><span style="color:#0f766e">4,06 nút · 2,74 reply</span></td>
+            <td>Mở 46,7% (21/45)<br>Viết <strong>17,8%</strong> (8/45)</td>
+            <td><strong style="color:#0f766e">83,7%</strong><br><span style="color:#0f766e">41 / 49</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feat-foot" style="margin-top:8px"><strong>Kiểm chứng sạch:</strong> 49/50 Pro user thuộc <code>AI20K Level 3-4</code>, 1/50 lớp <code>3B</code>; 0 TK <code>dev</code>; 2 ca bấm nút nhiều nhất (72 &amp; 47 nút, 0 tự viết) đều thuộc Học đều.</div>
     </div>
-    <div class="part-c-pill">Chờ Chặng 4</div>
+
+    <div class="seg-card">
+      <div class="feat-title">C2 · Đọc sâu 4 Pro User (172 tin · Bộ nhãn A)</div>
+      <div class="feat-q">Nhắn nhiều chưa chắc sâu — kiểm bằng tỷ lệ tin Đào sâu/Kiến tạo vs Nhiễu</div>
+
+      <div class="pro-row">
+        <div class="pro-head"><strong>HVFE6ABE (51 tin · 53 vid · 19 ý Sổ)</strong><span class="pill-tag pt-deep">Sâu thật</span></div>
+        <div class="pro-stack">
+          <div style="width:17.6%;background:#0f766e"></div>
+          <div style="width:23.5%;background:#2563eb"></div>
+          <div style="width:58.8%;background:#f59e0b"></div>
+        </div>
+        <div class="pro-meta">Đào sâu/Kiến tạo: <strong>9</strong> (17,6%) · Tự hỏi: 12 · Nút/Đáp ngắn: 30 · 0 nhiễu</div>
+      </div>
+
+      <div class="pro-row">
+        <div class="pro-head"><strong>HV2CCF09 (38 tin · 21 vid · 30 reply)</strong><span class="pill-tag pt-deep">Sâu lập luận</span></div>
+        <div class="pro-stack">
+          <div style="width:31.6%;background:#0f766e"></div>
+          <div style="width:7.9%;background:#2563eb"></div>
+          <div style="width:60.5%;background:#f59e0b"></div>
+        </div>
+        <div class="pro-meta">Đào sâu/Kiến tạo: <strong>12</strong> (31,6%) · Tự hỏi: 3 · Đáp ngắn: 23 · 0 nhiễu</div>
+      </div>
+
+      <div class="pro-row">
+        <div class="pro-head"><strong>HVE1F2C5 (34 tin · 15 vid · Phản biện)</strong><span class="pill-tag pt-deep">Sâu thực hành</span></div>
+        <div class="pro-stack">
+          <div style="width:23.5%;background:#0f766e"></div>
+          <div style="width:17.6%;background:#2563eb"></div>
+          <div style="width:35.3%;background:#f59e0b"></div>
+          <div style="width:23.5%;background:#ef4444"></div>
+        </div>
+        <div class="pro-meta">Đào sâu/Kiến tạo: <strong>8</strong> (23,5%) · Tự hỏi: 6 · Nút/Đáp: 12 · Model gắn ngắn: 8</div>
+      </div>
+
+      <div class="pro-row">
+        <div class="pro-head"><strong>HV2F457E (49 tin · 4/8 vid · Treo tab)</strong><span class="pill-tag pt-warn">Nhắn nhiều, nông</span></div>
+        <div class="pro-stack">
+          <div style="width:10.2%;background:#0f766e"></div>
+          <div style="width:44.9%;background:#2563eb"></div>
+          <div style="width:4.1%;background:#f59e0b"></div>
+          <div style="width:40.8%;background:#ef4444"></div>
+        </div>
+        <div class="pro-meta">Đào sâu/Kiến tạo: 5 · Tự hỏi lặp: 22 · <strong>Cộc lốc/Ngoài bài: 20 (40,8%)</strong></div>
+      </div>
+
+      <div class="feat-foot" style="margin-top:8px"><strong>Chốt Sếp:</strong> <em>Chưa đủ chứng cứ</em> (thiếu điểm hiểu bài trên lớp), nhưng AI <strong>đáng đầu tư</strong> có chọn lọc: sửa lỗi lặp đáp án/từ chối nhầm &amp; dẫn phễu từ nút bấm sang hỏi sâu.</div>
+    </div>
   </div>
 </div>
 </body>
